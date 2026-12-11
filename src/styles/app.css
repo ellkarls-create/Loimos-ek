@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/dm-sans';
+
+/* Loimos designtokens – samma värden som variablerna i Figma */
+@theme {
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+
+  --color-sand-50: #fbf7ef;
+  --color-sand-100: #f6efe2;
+  --color-sand-200: #ece2cf;
+  --color-mist: #e6ebdb;
+  --color-brown-900: #3a2a1e;
+  --color-brown-700: #634c3b;
+  --color-falu: #9a2e21;
+  --color-forest-700: #3e5132;
+  --color-forest-800: #2f3e26;
+  --color-night: #1d2816;
+  --color-moss: #7c8a55;
+  --color-sage: #d6ddc4;
+  --color-meny: #b2c29b;
+  --color-sky-200: #d3e5ef;
+  --color-sky-600: #3f6e8c;
+  --color-fire: #f2b84b;
+
+  --radius-card: 1.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  body {
+    @apply bg-sand-50 font-sans text-brown-900 antialiased;
+  }
+  /* Tydlig fokusring överallt (WCAG 2.4.7) */
+  :focus-visible {
+    outline: 3px solid var(--color-sky-600);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-sm font-bold uppercase tracking-[0.16em] text-falu;
+  }
+  .h-display {
+    @apply text-[2.5rem] leading-[1.05] font-semibold tracking-tight md:text-[4rem];
+  }
+  .h2 {
+    @apply text-[2rem] leading-[1.1] font-semibold tracking-tight md:text-[2.5rem];
+  }
+  .h3 {
+    @apply text-2xl leading-tight font-semibold md:text-[1.75rem];
+  }
+  .ingress {
+    @apply text-lg leading-relaxed text-brown-700 md:text-xl;
+  }
+  .container-loimos {
+    @apply mx-auto w-full max-w-[1136px] px-5 md:px-8;
+  }
+  .card {
+    @apply rounded-[var(--radius-card)] border border-sage bg-sand-50;
+  }
+  .text-link {
+    @apply inline-flex items-center gap-2 font-bold text-forest-800 underline decoration-[1.5px] underline-offset-4 hover:text-forest-700;
+  }
+}
